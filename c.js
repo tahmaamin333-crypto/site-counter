@@ -3,6 +3,7 @@
   try {
     var cs = document.currentScript || document.querySelector('script[data-site]');
     var site = (cs && cs.getAttribute('data-site')) || location.hostname;
+    if (/\.vercel\.app$/.test(location.hostname)) site += ' - فيرسل';
     var segs = location.pathname.split('/').filter(Boolean);
     if (/(^|\.)github\.io$/.test(location.hostname)) segs = segs.slice(1);
     var p = segs.join('/') || 'home';
