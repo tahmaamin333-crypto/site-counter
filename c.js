@@ -4,7 +4,7 @@
     var cs = document.currentScript || document.querySelector('script[data-site]');
     var site = (cs && cs.getAttribute('data-site')) || location.hostname;
     var segs = location.pathname.split('/').filter(Boolean);
-    if (/(^|\.)github\.io$/.test(location.hostname) && segs.length > 1) segs = segs.slice(1);
+    if (/(^|\.)github\.io$/.test(location.hostname)) segs = segs.slice(1);
     var p = segs.join('/') || 'home';
     if (p.length > 80) p = p.slice(0, 80);
     var k = 'sc_vid', vid = null;
