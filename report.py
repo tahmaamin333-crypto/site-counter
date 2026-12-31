@@ -3,9 +3,10 @@
 الاستخدام:  python3 /workspace/stats/report.py
 """
 import json, re, urllib.request, datetime, sys
+import os
 
 COUNTER = 'https://script.google.com/macros/s/AKfycbzYRWcadjc--uyRs_y-MLgyt76FjiP2ybAujIY7PrevdhfnGZuoVhfV4-_f5jGc415X/exec'
-KEY = 'rK7nQ2xV9pLm4TzQ8wE'
+KEY = os.environ.get("COUNTER_KEY")
 CHANNELS = [('@shamsalnile-solar', 'UCRXhCuHOcg3_CbfU8_ct-7g')]
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 
@@ -16,6 +17,8 @@ def get(url, timeout=45):
         return resp.read().decode('utf-8', 'replace')
 
 def counter(mode):
+    if not KEY:
+        raise RuntimeError("COUNTER_KEY environment variable is required")
     return get(COUNTER + '?mode=' + mode + '&key=' + KEY, 90)
 
 def yt(handle, cid):
@@ -42,6 +45,8 @@ def yt(handle, cid):
     return out
 
 def main():
+    if not KEY:
+        raise SystemExit("COUNTER_KEY environment variable is required")
     now = datetime.datetime.utcnow() + datetime.timedelta(hours=2)
     today = now.strftime('%Y-%m-%d')
     week_ago = (now - datetime.timedelta(days=7)).strftime('%Y-%m-%d')
